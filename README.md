@@ -5,7 +5,6 @@ A modern, high-performance, full-stack web application for **NayePankh Foundatio
 ### 🌐 Live Deployment
 The application is deployed on Vercel and can be visited here:
 🔗 **[https://naye-pankh.vercel.app](https://naye-pankh.vercel.app)**  
-*(If your project is deployed to a custom subdomain on Vercel, it may also be accessible via `https://naye-pankh-six.vercel.app` or similar, depending on your Vercel project name).*
 
 ---
 
@@ -78,14 +77,3 @@ You will need either [Node.js](https://nodejs.org/) (npm) or [Bun](https://bun.s
    ```
 
 ---
-
-## ☁️ Deployment on Vercel
-
-This application is configured as a full-stack **TanStack Start** SSR app. It utilizes the **Nitro Vercel preset** to generate serverless functions. 
-
-### Customizing the Vercel Build Settings
-
-If you ever need to re-verify Vercel settings:
-1. **Framework Preset**: In Vercel Project Settings, make sure **Framework Preset** is set to **TanStack Start** (or Vercel will automatically detect it).
-2. **Build and Output Settings**: Leave these as **default/empty**. Nitro handles compiling your code into the `.vercel/output` folder automatically.
-3. **Environment Variables**: Add any environment variables required by your backend directly in the Vercel Dashboard under **Settings > Environment Variables**.
