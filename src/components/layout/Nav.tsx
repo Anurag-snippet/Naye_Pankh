@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { NAV_LINKS, SITE } from "@/data/site";
 import { EASE_EXPO_OUT } from "@/lib/motion";
 
@@ -60,6 +61,7 @@ export function Nav() {
                 </Link>
               </Magnetic>
             ))}
+            <ThemeToggle />
           </nav>
 
           {/* Mobile hamburger */}
@@ -134,9 +136,12 @@ export function Nav() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="px-8 pb-10 text-sm text-ink/60"
+              className="px-8 pb-10"
             >
-              {SITE.email} · {SITE.phone}
+              <div className="mb-8 flex items-center justify-between gap-4">
+                <ThemeToggle />
+                <p className="text-sm text-ink/70">{SITE.email} · {SITE.phone}</p>
+              </div>
             </motion.div>
           </motion.div>
         )}
