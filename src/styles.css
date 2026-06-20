@@ -1,0 +1,157 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NayePankh Foundation — "Warm Hope" design system
+ *
+ * Tokens:
+ *  - ink   #0d0d0d (foreground / body text)
+ *  - cream #f5f3ee (background / surfaces)
+ *  - ember #e85d3a (primary accent)
+ *  - gold  #c9a84c (secondary accent)
+ *
+ * All color values use oklch. Typography pairs editorial serif
+ * (Instrument Serif) with a refined sans (Inter Tight).
+ */
+
+@theme inline {
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  /* Core semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Brand colors (utility-class friendly) */
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-ember: var(--ember);
+  --color-gold: var(--gold);
+
+  /* Fonts */
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+
+  /* Easings */
+  --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand tokens */
+  --ink: oklch(0.18 0.005 60);          /* #0d0d0d-ish */
+  --cream: oklch(0.965 0.012 80);       /* #f5f3ee */
+  --ember: oklch(0.68 0.18 38);         /* #e85d3a */
+  --gold: oklch(0.78 0.13 84);          /* #c9a84c */
+
+  /* Semantic mapping */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: oklch(0.985 0.008 80);
+  --card-foreground: var(--ink);
+  --popover: var(--cream);
+  --popover-foreground: var(--ink);
+  --primary: var(--ember);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.92 0.012 80);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.92 0.012 80);
+  --muted-foreground: oklch(0.45 0.01 60);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.003 80);
+  --border: oklch(0.86 0.01 70);
+  --input: oklch(0.86 0.01 70);
+  --ring: var(--ember);
+}
+
+.dark {
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: oklch(0.22 0.005 60);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.22 0.005 60);
+  --popover-foreground: var(--cream);
+  --primary: var(--ember);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.26 0.005 60);
+  --secondary-foreground: var(--cream);
+  --muted: oklch(0.26 0.005 60);
+  --muted-foreground: oklch(0.7 0.01 60);
+  --accent: var(--gold);
+  --accent-foreground: var(--ink);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--ember);
+}
+
+/* Custom easing utility (Tailwind v4 @utility) */
+@utility ease-expo {
+  transition-timing-function: var(--ease-expo-out);
+}
+
+/* Subtle film-grain overlay */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-cream);
+  }
+}
