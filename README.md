@@ -4,7 +4,7 @@ A modern, high-performance, full-stack web application for **NayePankh Foundatio
 
 ### 🌐 Live Deployment
 The application is deployed on Vercel and can be visited here:
-🔗 **[https://naye-pankh.vercel.app](https://naye-pankh-gold.vercel.app)**  
+🔗 **[https://naye-pankh-gold.vercel.app/](https://naye-pankh-gold.vercel.app)**  
 
 ---
 
